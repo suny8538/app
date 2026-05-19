@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Easou Mobile Lab | Android App Developer</title>
+  <meta name="description" content="Easou Mobile Lab is an independent mobile application developer creating reliable Android apps for users worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #061b31;
+      --text: #64748d;
+      --label: #273951;
+      --border: #e5edf5;
+      --soft: #f6f9fc;
+      --purple: #533afd;
+      --purple-dark: #4434d4;
+      --brand-dark: #1c1e54;
+      --ruby: #ea2261;
+      --magenta: #f96bee;
+      --green: #15be53;
+      --shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px;
+      --shadow-soft: rgba(23,23,23,0.08) 0px 15px 35px 0px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings: "ss01";
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(83,58,253,0.12), transparent 30%),
+        radial-gradient(circle at 86% 8%, rgba(249,107,238,0.16), transparent 28%),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 62%, #ffffff 100%);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.82);
+      border-bottom: 1px solid rgba(229,237,245,0.85);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--ruby) 52%, var(--magenta));
+      box-shadow: rgba(83,58,253,0.35) 0 12px 24px -12px;
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 2px solid rgba(255,255,255,0.86);
+      border-radius: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--label);
+      font-size: 15px;
+    }
+
+    .nav-links a { opacity: 0.82; }
+    .nav-links a:hover { color: var(--purple); opacity: 1; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      padding: 10px 16px;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 500;
+      transition: all .2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary { background: var(--purple); color: #fff; box-shadow: rgba(83,58,253,.32) 0 14px 24px -14px; }
+    .btn-primary:hover { background: var(--purple-dark); transform: translateY(-1px); }
+    .btn-ghost { color: var(--purple); border-color: #b9b9f9; background: rgba(255,255,255,0.72); }
+    .btn-ghost:hover { background: rgba(83,58,253,0.06); transform: translateY(-1px); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 96px 0 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--purple);
+      background: rgba(83,58,253,0.08);
+      border: 1px solid rgba(83,58,253,0.16);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(21,190,83,.14);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 7vw, 72px);
+      line-height: .98;
+      letter-spacing: -1.8px;
+      font-weight: 300;
+      color: var(--ink);
+      max-width: 760px;
+    }
+
+    .hero p {
+      margin: 24px 0 0;
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 300;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 34px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(21,190,83,.14);
+      color: #108c3d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .device-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .device-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -60px auto auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(234,34,97,.18), rgba(249,107,238,.16));
+      filter: blur(4px);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots span { width: 9px; height: 9px; border-radius: 50%; background: #d4dee9; }
+    .window-dots span:nth-child(1) { background: #ff6b6b; }
+    .window-dots span:nth-child(2) { background: #ffc145; }
+    .window-dots span:nth-child(3) { background: #15be53; }
+
+    .mono {
+      font-family: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      position: relative;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--ink);
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      margin-bottom: 4px;
+      font-feature-settings: "tnum";
+    }
+
+    .stat span { color: var(--text); font-size: 13px; }
+
+    .mini-app {
+      margin-top: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--brand-dark);
+      padding: 18px;
+      color: #fff;
+      position: relative;
+    }
+
+    .mini-app h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: -0.22px;
+    }
+
+    .mini-app p { color: rgba(255,255,255,.68); margin: 0; line-height: 1.5; }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px;
+      box-shadow: rgba(23,23,23,0.04) 0 8px 18px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+
+    .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(83,58,253,0.09);
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      font-weight: 300;
+      letter-spacing: -0.24px;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    .dark-section {
+      background: var(--brand-dark);
+      color: #fff;
+      margin: 56px 0 0;
+      padding: 72px 0;
+    }
+
+    .dark-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .dark-section h2 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -1px;
+      font-weight: 300;
+    }
+
+    .dark-section p { color: rgba(255,255,255,.7); font-size: 18px; line-height: 1.55; font-weight: 300; }
+
+    .info-table {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .info-row:last-child { border-bottom: 0; }
+    .info-label { color: rgba(255,255,255,.54); font-size: 14px; }
+    .info-value { color: #fff; font-size: 15px; word-break: break-word; }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .policy {
+      padding: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: rgba(23,23,23,0.04) 0 8px 18px;
+    }
+
+    .policy h3 { margin: 0 0 10px; font-size: 24px; font-weight: 300; }
+    .policy p { margin: 0 0 18px; color: var(--text); line-height: 1.55; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 28px 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .dark-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 64px 0 48px; }
+      .cards, .policy-grid, .stat-grid { grid-template-columns: 1fr; }
+      .info-row { grid-template-columns: 1fr; gap: 4px; }
+      .footer-inner { flex-direction: column; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Easou Mobile Lab Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Easou Mobile Lab</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#apps">Apps</a>
+          <a href="#standards">Standards</a>
+          <a href="#verification">Verification</a>
+          <a href="#policies">Policies</a>
+        </nav>
+        <a class="btn btn-primary" href="mailto:support@example.com">Contact</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="container hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Independent Android app developer</div>
+          <h1>Building clean, reliable mobile apps for global users.</h1>
+          <p>
+            Easou Mobile Lab designs and develops Android applications with a focus on usability, privacy-conscious data handling, and dependable product experiences for users worldwide.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#verification">View developer details</a>
+            <a class="btn btn-ghost" href="#policies">Review policies</a>
+          </div>
+          <div class="trust-row" aria-label="Developer commitments">
+            <span class="trust-item"><span class="check">✓</span> Google Play publishing</span>
+            <span class="trust-item"><span class="check">✓</span> Privacy-first product design</span>
+            <span class="trust-item"><span class="check">✓</span> Public support contact</span>
+          </div>
+        </div>
+
+        <aside class="device-card" aria-label="Developer profile summary">
+          <div class="panel-top">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="mono">developer.profile</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><strong>Android</strong><span>Primary platform</span></div>
+            <div class="stat"><strong>Global</strong><span>Target availability</span></div>
+            <div class="stat"><strong>Secure</strong><span>HTTPS & policy links</span></div>
+            <div class="stat"><strong>Support</strong><span>Email-based assistance</span></div>
+          </div>
+          <div class="mini-app">
+            <h3>Developer website for Google Play</h3>
+            <p>This website represents the developer identity used for Android app publishing and user support.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section id="apps">
+        <div class="container">
+          <div class="section-head">
+            <h2>Focused on useful mobile products.</h2>
+            <p>We create applications that are simple to understand, fast to use, and designed around clear user value.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="icon">01</div>
+              <h3>Product clarity</h3>
+              <p>Each app is built around a clear use case, straightforward navigation, and practical functionality.</p>
+            </article>
+            <article class="card">
+              <div class="icon">02</div>
+              <h3>Responsible data use</h3>
+              <p>Data collection is limited to what is needed for app functionality, analytics, stability, and user support.</p>
+            </article>
+            <article class="card">
+              <div class="icon">03</div>
+              <h3>Reliable support</h3>
+              <p>Users and reviewers can reach the developer through the public contact email listed on this website.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="standards">
+        <div class="container">
+          <div class="section-head">
+            <h2>Development standards.</h2>
+            <p>Our Android apps are prepared with release quality, clear store information, and compliance materials before publication.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="icon">A</div>
+              <h3>Quality</h3>
+              <p>Release builds are tested for launch stability, core user flows, compatibility, and common error scenarios.</p>
+            </article>
+            <article class="card">
+              <div class="icon">B</div>
+              <h3>Transparency</h3>
+              <p>Store listings, privacy disclosures, and app access instructions are maintained to reflect actual app behavior.</p>
+            </article>
+            <article class="card">
+              <div class="icon">C</div>
+              <h3>Security</h3>
+              <p>Production apps use secure network communication and avoid unnecessary permissions whenever possible.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark-section" id="verification">
+        <div class="container dark-grid">
+          <div>
+            <h2>Developer verification information.</h2>
+            <p>
+              This section identifies the developer responsible for applications published under the associated Google Play Developer account.
+            </p>
+            <p>
+              Replace the placeholder values below with the exact developer name, organization name, website URL, and support email used in Google Play Console.
+            </p>
+          </div>
+          <div class="info-table" aria-label="Developer verification details">
+            <div class="info-row">
+              <div class="info-label">Developer name</div>
+              <div class="info-value">suny</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Organization</div>
+              <div class="info-value">ES</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Contact email</div>
+              <div class="info-value">chengxin8539@gmail.com</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Website</div>
+              <div class="info-value">https://</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Purpose</div>
+              <div class="info-value">Google Play Developer account website verification and user support.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="policies">
+        <div class="container">
+          <div class="section-head">
+            <h2>Policy and support access.</h2>
+            <p>These links should be published and kept accessible for users, reviewers, and platform verification.</p>
+          </div>
+          <div class="policy-grid">
+            <article class="policy">
+              <h3>Privacy Policy</h3>
+              <p>Explains what data may be collected, how it is used, and how users can contact the developer.</p>
+              <a class="btn btn-ghost" href="privacy.html">Open privacy policy</a>
+            </article>
+            <article class="policy">
+              <h3>Terms of Service</h3>
+              <p>Describes app usage rules, account responsibilities, service limitations, and contact channels.</p>
+              <a class="btn btn-ghost" href="terms.html">Open terms</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 Easou Mobile Lab. All rights reserved.</div>
+        <div>For support: <a href="mailto:support@example.com">support@example.com</a></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
